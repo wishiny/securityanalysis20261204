@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<!-- saved from url=(0012)about:srcdoc -->
+<html lang="zh-CN"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A股九标的 · 安全性 / 弹性 / 长期价值看板</title>
+<style>
+:root{
+  --bg:#0d1117; --panel:#161b22; --panel2:#1c2330; --border:#2d3748;
+  --text:#e6edf3; --muted:#8b949e; --accent:#3b82f6; --green:#3fb950;
+  --red:#f85149; --yellow:#d29922; --purple:#a371f7;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;padding:24px 28px 60px;}
+h1{font-size:20px;font-weight:600;letter-spacing:.3px}
+.sub{color:var(--muted);font-size:13px;margin-top:6px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 14px}
+.toolbar .label{font-size:13px;color:var(--muted);margin-right:2px}
+.btn{background:var(--panel);border:1px solid var(--border);color:var(--text);padding:6px 14px;border-radius:16px;font-size:13px;cursor:pointer;transition:.15s}
+.btn:hover{border-color:var(--accent)}
+.btn.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.toggle{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);margin-left:auto;cursor:pointer;user-select:none}
+.toggle input{accent-color:var(--green);width:14px;height:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:14px 16px;position:relative;transition:.18s}
+.card:hover{border-color:#4b5563;transform:translateY(-1px)}
+.card.below{border-left:3px solid var(--green)}
+.card.above{border-left:3px solid var(--red)}
+.card.star{box-shadow:0 0 0 1px var(--yellow) inset}
+.card .name{font-size:15px;font-weight:600;display:flex;align-items:baseline;gap:8px}
+.card .code{font-size:11px;color:var(--muted);font-weight:400}
+.rank{position:absolute;top:12px;right:14px;font-size:11px;color:var(--muted)}
+.rank b{font-size:16px;color:var(--accent)}
+.price{font-size:22px;font-weight:600;margin:8px 0 2px}
+.chg{font-size:12px;color:var(--muted)}
+.metrics{display:flex;gap:14px;margin:10px 0 8px;flex-wrap:wrap}
+.metric{font-size:12px;color:var(--muted)}
+.metric b{display:block;font-size:14px;color:var(--text);font-weight:600;margin-top:2px}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:10px;margin:8px 6px 0 0}
+.tag.up{background:rgba(63,185,80,.15);color:var(--green)}
+.tag.down{background:rgba(248,81,73,.15);color:var(--red)}
+.tag.theme{background:rgba(163,113,247,.15);color:var(--purple)}
+.note{font-size:12px;color:var(--muted);line-height:1.6;margin-top:8px;border-top:1px dashed var(--border);padding-top:8px}
+.legend{font-size:12px;color:var(--muted);margin:16px 0 6px;line-height:1.7}
+.legend span{display:inline-block;margin-right:14px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;vertical-align:middle}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:12.5px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--border);text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--muted);font-weight:500;cursor:pointer;user-select:none}
+th:hover{color:var(--accent)}
+tr.below td:first-child{border-left:3px solid var(--green)}
+tr.above td:first-child{border-left:3px solid var(--red)}
+.section-title{font-size:14px;color:var(--muted);margin:22px 0 4px}
+.footer{font-size:11px;color:#6b7280;margin-top:28px;line-height:1.7}
+</style>
+</head>
+<body>
+<h1>A股九标的 · 安全性 / 弹性 / 长期价值看板</h1>
+<div class="sub">价格基准：2026-12-04 午盘 · 盈利预测：机构一致预期 2026E · 排序为相对比较，非投资建议</div>
+
+<div class="toolbar">
+  <span class="label">排序维度</span>
+  <button class="btn active" data-dim="safety">安全性</button>
+  <button class="btn" data-dim="elasticity">弹性</button>
+  <button class="btn" data-dim="longterm">长期价值</button>
+  <label class="toggle"><input type="checkbox" id="onlyBelow">仅看价格低于目标价</label>
+</div>
+
+<div class="grid" id="grid"><div class="card below star">
+      <div class="rank">安全 <b>1</b></div>
+      <div class="name">宁德时代<span class="code">300750.SZ</span></div>
+      <div class="price">207.35</div>
+      <div class="chg">目标价 385.67 · 空间 +86%</div>
+      <div class="metrics">
+        <div class="metric">2026E EPS<b>19.05</b></div>
+        <div class="metric">2026E PE<b>10.9x</b></div>
+        <div class="metric">安全/弹性/长期<b>1/8/1</b></div>
+      </div>
+      <span class="tag up">价格低于目标价</span>
+      
+      <div class="note">全表最低PE，现金流强、份额稳，底仓首选；弹性换确定性。</div>
+    </div><div class="card below ">
+      <div class="rank">安全 <b>2</b></div>
+      <div class="name">中际旭创<span class="code">300308.SZ</span></div>
+      <div class="price">470.50</div>
+      <div class="chg">目标价 1158.20 · 空间 +139%</div>
+      <div class="metrics">
+        <div class="metric">2026E EPS<b>18.36</b></div>
+        <div class="metric">2026E PE<b>25.6x</b></div>
+        <div class="metric">安全/弹性/长期<b>2/2/3</b></div>
+      </div>
+      <span class="tag up">价格低于目标价</span>
+      
+      <div class="note">1.6T+硅光预期差最厚，25x对应80%+增速，光模块首选。</div>
+    </div><div class="card below ">
+      <div class="rank">安全 <b>3</b></div>
+      <div class="name">新易盛<span class="code">300502.SZ</span></div>
+      <div class="price">208.13</div>
+      <div class="chg">目标价 394.47 · 空间 +89%</div>
+      <div class="metrics">
+        <div class="metric">2026E EPS<b>13.42</b></div>
+        <div class="metric">2026E PE<b>15.5x</b></div>
+        <div class="metric">安全/弹性/长期<b>3/1/6</b></div>
+      </div>
+      <span class="tag up">价格低于目标价</span>
+      
+      <div class="note">价格已低于综合目标价近半，弹性+安全垫兼顾最好。</div>
+    </div><div class="card below ">
+      <div class="rank">安全 <b>4</b></div>
+      <div class="name">恒立液压<span class="code">601100.SH</span></div>
+      <div class="price">98.35</div>
+      <div class="chg">目标价 117.32 · 空间 +19%</div>
+      <div class="metrics">
+        <div class="metric">2026E EPS<b>2.30</b></div>
+        <div class="metric">2026E PE<b>42.8x</b></div>
+        <div class="metric">安全/弹性/长期<b>4/9/4</b></div>
+      </div>
+      <span class="tag up">价格低于目标价</span>
+      
+      <div class="note">现金流稳、挖机周期托底；汇兑与周期扰动短期弹性。</div>
+    </div><div class="card below ">
+      <div class="rank">安全 <b>5</b></div>
+      <div class="name">澜起科技<span class="code">688008.SH</span></div>
+      <div class="price">153.09</div>
+      <div class="chg">目标价 186.96 · 空间 +22%</div>
+      <div class="metrics">
+        <div class="metric">2026E EPS<b>3.40</b></div>
+        <div class="metric">2026E PE<b>45.0x</b></div>
+        <div class="metric">安全/弹性/长期<b>5/5/2</b></div>
+      </div>
+      <span class="tag up">价格低于目标价</span>
+      
+      <div class="note">DDR5+PCIe Retimer，非光模块里AI确定性最好的一档。</div>
+    </div><div class="card below ">
+      <div class="rank">安全 <b>6</b></div>
+      <div class="name">天孚通信<span class="code">300394.SZ</span></div>
+      <div class="price">149.12</div>
+      <div class="chg">目标价 177.67 · 空间 +19%</div>
+      <div class="metrics">
+        <div class="metric">2026E EPS<b>3.08</b></div>
+        <div class="metric">2026E PE<b>48.4x</b></div>
+        <div class="metric">安全/弹性/长期<b>6/4/5</b></div>
+      </div>
+      <span class="tag up">价格低于目标价</span>
+      
+      <div class="note">光引擎/CPO弹性好，但48x容错低，价格仍高于目标价。</div>
+    </div><div class="card below ">
+      <div class="rank">安全 <b>7</b></div>
+      <div class="name">光迅科技<span class="code">002281.SZ</span></div>
+      <div class="price">117.58</div>
+      <div class="chg">目标价 160.22 · 空间 +36%</div>
+      <div class="metrics">
+        <div class="metric">2026E EPS<b>2.55</b></div>
+        <div class="metric">2026E PE<b>46.1x</b></div>
+        <div class="metric">安全/弹性/长期<b>7/3/7</b></div>
+      </div>
+      <span class="tag up">价格低于目标价</span>
+      
+      <div class="note">国企折价+经营现金流为负，弹性大质地弱一档。</div>
+    </div><div class="card below ">
+      <div class="rank">安全 <b>8</b></div>
+      <div class="name">柯力传感<span class="code">603662.SH</span></div>
+      <div class="price">53.54</div>
+      <div class="chg">目标价 70.48 · 空间 +32%</div>
+      <div class="metrics">
+        <div class="metric">2026E EPS<b>1.07</b></div>
+        <div class="metric">2026E PE<b>50.0x</b></div>
+        <div class="metric">安全/弹性/长期<b>8/6/8</b></div>
+      </div>
+      <span class="tag up">价格低于目标价</span>
+      <span class="tag theme">主题仓</span>
+      <div class="note">2026E净利同比-11.6%，机器人传感器是期权不是业绩。</div>
+    </div><div class="card below ">
+      <div class="rank">安全 <b>9</b></div>
+      <div class="name">双林股份<span class="code">300100.SZ</span></div>
+      <div class="price">19.51</div>
+      <div class="chg">目标价 32.50 · 空间 +67%</div>
+      <div class="metrics">
+        <div class="metric">2026E EPS<b>0.33</b></div>
+        <div class="metric">2026E PE<b>59.1x</b></div>
+        <div class="metric">安全/弹性/长期<b>9/7/9</b></div>
+      </div>
+      <span class="tag up">价格低于目标价</span>
+      <span class="tag theme">主题仓</span>
+      <div class="note">2026E净利-61%，丝杠/机器人纯主题，不宜进核心仓。</div>
+    </div></div>
+
+<div class="section-title">明细表（点击表头切换排序）</div>
+<table id="tbl">
+  <thead><tr>
+    <th data-k="name">公司</th><th data-k="price">午盘价</th><th data-k="eps">2026E EPS</th>
+    <th data-k="pe">2026E PE</th><th data-k="tp">目标价</th><th data-k="up">隐含空间</th>
+    <th data-k="safety">安全序</th><th data-k="elasticity">弹性序</th><th data-k="longterm">长期序</th>
+  </tr></thead>
+  <tbody><tr class="below">
+    <td>宁德时代</td><td>207.35</td><td>19.05</td>
+    <td>10.9x</td><td>385.67</td>
+    <td style="color:var(--green)">+86%</td>
+    <td>1</td><td>8</td><td>1</td></tr><tr class="below">
+    <td>中际旭创</td><td>470.50</td><td>18.36</td>
+    <td>25.6x</td><td>1158.20</td>
+    <td style="color:var(--green)">+139%</td>
+    <td>2</td><td>2</td><td>3</td></tr><tr class="below">
+    <td>新易盛</td><td>208.13</td><td>13.42</td>
+    <td>15.5x</td><td>394.47</td>
+    <td style="color:var(--green)">+89%</td>
+    <td>3</td><td>1</td><td>6</td></tr><tr class="below">
+    <td>恒立液压</td><td>98.35</td><td>2.30</td>
+    <td>42.8x</td><td>117.32</td>
+    <td style="color:var(--green)">+19%</td>
+    <td>4</td><td>9</td><td>4</td></tr><tr class="below">
+    <td>澜起科技</td><td>153.09</td><td>3.40</td>
+    <td>45.0x</td><td>186.96</td>
+    <td style="color:var(--green)">+22%</td>
+    <td>5</td><td>5</td><td>2</td></tr><tr class="below">
+    <td>天孚通信</td><td>149.12</td><td>3.08</td>
+    <td>48.4x</td><td>177.67</td>
+    <td style="color:var(--green)">+19%</td>
+    <td>6</td><td>4</td><td>5</td></tr><tr class="below">
+    <td>光迅科技</td><td>117.58</td><td>2.55</td>
+    <td>46.1x</td><td>160.22</td>
+    <td style="color:var(--green)">+36%</td>
+    <td>7</td><td>3</td><td>7</td></tr><tr class="below">
+    <td>柯力传感</td><td>53.54</td><td>1.07</td>
+    <td>50.0x</td><td>70.48</td>
+    <td style="color:var(--green)">+32%</td>
+    <td>8</td><td>6</td><td>8</td></tr><tr class="below">
+    <td>双林股份</td><td>19.51</td><td>0.33</td>
+    <td>59.1x</td><td>32.50</td>
+    <td style="color:var(--green)">+67%</td>
+    <td>9</td><td>7</td><td>9</td></tr></tbody>
+</table>
+
+<div class="legend">
+  <span><i class="dot" style="background:var(--green)"></i>左侧绿条：价格低于目标价（安全垫）</span>
+  <span><i class="dot" style="background:var(--red)"></i>左侧红条：价格已高于目标价</span>
+  <span><i class="dot" style="background:var(--yellow)"></i>黄框：当前维度第 1 名</span>
+</div>
+
+<div class="footer">
+数据来源：午盘价由用户提供；2026E EPS 与目标价取自同花顺/机构研报一致预期（华泰、中金、招商、华源等），光模块三家预测分歧较大，PE 为按一致 EPS 测算。排序逻辑：安全性=下行保护（估值分位+现金流+业绩确定性）；弹性=未来 12–18 个月超额收益空间；长期价值=3–5 年格局与复利能力。本页仅供研究跟踪，不构成投资建议。
+</div>
+
+<script>
+const DATA=[
+ {name:"宁德时代",code:"300750.SZ",price:207.35,eps:19.05,pe:10.9,tp:385.67,up:0.86,safety:1,elasticity:8,longterm:1,
+  note:"全表最低PE，现金流强、份额稳，底仓首选；弹性换确定性。"},
+ {name:"中际旭创",code:"300308.SZ",price:470.50,eps:18.36,pe:25.6,tp:1158.20,up:1.39,safety:2,elasticity:2,longterm:3,
+  note:"1.6T+硅光预期差最厚，25x对应80%+增速，光模块首选。"},
+ {name:"新易盛",code:"300502.SZ",price:208.13,eps:13.42,pe:15.5,tp:394.47,up:0.89,safety:3,elasticity:1,longterm:6,
+  note:"价格已低于综合目标价近半，弹性+安全垫兼顾最好。"},
+ {name:"恒立液压",code:"601100.SH",price:98.35,eps:2.30,pe:42.8,tp:117.32,up:0.19,safety:4,elasticity:9,longterm:4,
+  note:"现金流稳、挖机周期托底；汇兑与周期扰动短期弹性。"},
+ {name:"澜起科技",code:"688008.SH",price:153.09,eps:3.40,pe:45.0,tp:186.96,up:0.22,safety:5,elasticity:5,longterm:2,
+  note:"DDR5+PCIe Retimer，非光模块里AI确定性最好的一档。"},
+ {name:"天孚通信",code:"300394.SZ",price:149.12,eps:3.08,pe:48.4,tp:177.67,up:0.19,safety:6,elasticity:4,longterm:5,
+  note:"光引擎/CPO弹性好，但48x容错低，价格仍高于目标价。"},
+ {name:"光迅科技",code:"002281.SZ",price:117.58,eps:2.55,pe:46.1,tp:160.22,up:0.36,safety:7,elasticity:3,longterm:7,
+  note:"国企折价+经营现金流为负，弹性大质地弱一档。"},
+ {name:"柯力传感",code:"603662.SH",price:53.54,eps:1.07,pe:50.0,tp:70.48,up:0.32,safety:8,elasticity:6,longterm:8,
+  note:"2026E净利同比-11.6%，机器人传感器是期权不是业绩。"},
+ {name:"双林股份",code:"300100.SZ",price:19.51,eps:0.33,pe:59.1,tp:32.50,up:0.67,safety:9,elasticity:7,longterm:9,
+  note:"2026E净利-61%，丝杠/机器人纯主题，不宜进核心仓。"}
+];
+let dim="safety", onlyBelow=false, sortK=null, sortAsc=true;
+const fmtUp=u=>(u>=0?"+":"")+(u*100).toFixed(0)+"%";
+const below=d=>d.price<d.tp;
+
+function render(){
+  const arr=[...DATA];
+  if(onlyBelow) arr.filter? null:null;
+  const list=onlyBelow?DATA.filter(below):DATA;
+  list.sort((a,b)=>a[dim]-b[dim]);
+  const grid=document.getElementById("grid");
+  grid.innerHTML=list.map(d=>{
+    const b=below(d), star=list[0].name===d.name;
+    return `<div class="card ${b?'below':'above'} ${star?'star':''}">
+      <div class="rank">${dim==='safety'?'安全':dim==='elasticity'?'弹性':'长期'} <b>${d[dim]}</b></div>
+      <div class="name">${d.name}<span class="code">${d.code}</span></div>
+      <div class="price">${d.price.toFixed(2)}</div>
+      <div class="chg">目标价 ${d.tp.toFixed(2)} · 空间 ${fmtUp(d.up)}</div>
+      <div class="metrics">
+        <div class="metric">2026E EPS<b>${d.eps.toFixed(2)}</b></div>
+        <div class="metric">2026E PE<b>${d.pe.toFixed(1)}x</b></div>
+        <div class="metric">安全/弹性/长期<b>${d.safety}/${d.elasticity}/${d.longterm}</b></div>
+      </div>
+      <span class="tag ${b?'up':'down'}">${b?'价格低于目标价':'价格高于目标价'}</span>
+      ${d.name==='双林股份'||d.name==='柯力传感'?'<span class="tag theme">主题仓</span>':''}
+      <div class="note">${d.note}</div>
+    </div>`;
+  }).join("");
+
+  const tb=document.querySelector("#tbl tbody");
+  let rows=onlyBelow?DATA.filter(below):DATA;
+  if(sortK){rows=[...rows].sort((a,b)=>{let x=a[sortK],y=b[sortK];if(typeof x==='string')return sortAsc?x.localeCompare(y):y.localeCompare(x);return sortAsc?x-y:y-x;});}
+  else rows=[...rows].sort((a,b)=>a[dim]-b[dim]);
+  tb.innerHTML=rows.map(d=>`<tr class="${below(d)?'below':'above'}">
+    <td>${d.name}</td><td>${d.price.toFixed(2)}</td><td>${d.eps.toFixed(2)}</td>
+    <td>${d.pe.toFixed(1)}x</td><td>${d.tp.toFixed(2)}</td>
+    <td style="color:${d.up>0?'var(--green)':'var(--red)'}">${fmtUp(d.up)}</td>
+    <td>${d.safety}</td><td>${d.elasticity}</td><td>${d.longterm}</td></tr>`).join("");
+}
+document.querySelectorAll('.btn').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.btn').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active'); dim=b.dataset.dim; sortK=null; render();
+});
+document.getElementById('onlyBelow').onchange=e=>{onlyBelow=e.target.checked;render();};
+document.querySelectorAll('#tbl th').forEach(th=>th.onclick=()=>{
+  const k=th.dataset.k; if(k==='name'){sortK=sortK==='name'?null:'name';}else{sortK=k;}
+  if(sortAsc!==undefined) sortAsc = (sortK===k)? !sortAsc : true;
+  render();
+});
+render();
+</script>
+
+
+</body></html>
